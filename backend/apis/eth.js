@@ -1,7 +1,7 @@
 // backend/apis/eth.js — Ethereum via Etherscan API
 const axios = require('axios');
 
-const BASE = 'https://api.etherscan.io/api';
+const BASE = 'https://api.etherscan.io/v2/api';
 const KEY  = process.env.ETHERSCAN_API_KEY || 'YourApiKeyToken';
 
 // Monitored address pool — swap for any high-activity address or your own list
@@ -16,6 +16,7 @@ async function fetchLatest(limit = 10) {
     try {
       const res = await axios.get(BASE, {
         params: {
+          chainid: 1,
           module: 'account',
           action: 'txlist',
           address: addr,

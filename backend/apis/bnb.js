@@ -1,8 +1,8 @@
 // backend/apis/bnb.js — BNB Smart Chain via BSCScan API
 const axios = require('axios');
 
-const BASE = 'https://api.bscscan.com/api';
-const KEY  = process.env.BSCSCAN_API_KEY || 'YourApiKeyToken';
+const BASE = 'https://api.etherscan.io/v2/api';
+const KEY  = process.env.ETHERSCAN_API_KEY || 'YourApiKeyToken';
 
 const WATCH_ADDRESSES = [
   '0x8894E0a0c962CB723c1976a4421c95949bE2D4E3', // Binance BSC Hot Wallet
@@ -14,6 +14,7 @@ async function fetchLatest(limit = 10) {
     try {
       const res = await axios.get(BASE, {
         params: {
+          chainid: 56,
           module: 'account',
           action: 'txlist',
           address: addr,

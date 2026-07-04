@@ -37,10 +37,10 @@ async function pollAndAnalyze() {
   console.log('[Poll] Fetching transactions from all chains...');
 
   const fetchers = [
-    { name: 'BTC', fn: () => btcApi.fetchLatest(5) },
-    { name: 'ETH', fn: () => ethApi.fetchLatest(5) },
-    { name: 'SOL', fn: () => solApi.fetchLatest(3) },
-    { name: 'BNB', fn: () => bnbApi.fetchLatest(5) },
+    { name: 'BTC', fn: () => btcApi.fetchLatest(1) },
+    { name: 'ETH', fn: () => ethApi.fetchLatest(1) },
+    { name: 'SOL', fn: () => solApi.fetchLatest(1) },
+    { name: 'BNB', fn: () => bnbApi.fetchLatest(1) },
   ];
 
   for (const { name, fn } of fetchers) {
